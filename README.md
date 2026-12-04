@@ -63,6 +63,18 @@ npm run build
 | 气体检测 | `gas` | 气体检测 | 检测位置、气体类型、浓度读数 |
 | 地质素描 | `geo_desc` | 地质素描 | 素描编号、素描对象、岩石类型 |
 
+另有独立模块 **打印核销**（`/print-recon`）：多选待补的样品标签一次提交生成打印核销单，
+打印按批次派发、每张标签逐张核对交付；卡纸等中断重开后，可由打印端补记或贴标人持实物贴标补证
+（谁先确认谁入账，重复确认会被拒并指明先确认者）；补打只派发尚未证实交付的份数；同一张实物标签
+贴过后不能重复贴、其他样品也不能据同一交付记录贴标；贴标结果回写样品登记的「贴标状态」并同步
+核销单待办；交付记录按出纸批次归集，旧批与补打批各自可查。页面上的「载入卡纸演示单」会生成
+S1 两张、S2 一张并派发首批三张，可完整演练卡纸中断后的补证与补打流程。
+
+实现文件：`frontend/src/domain/print-recon.ts`（逐张核销与补打规则，自包含可独立校验）、
+`frontend/src/api/print-recon-service.ts`（核销单服务与样品登记联动）、
+`frontend/src/data/print-recon-store.ts`（持久化在浏览器 `localStorage` 的
+`field-sampler:print-recon` 一项）、`frontend/src/views/PrintReconView.vue`（页面）。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走
@@ -71,4 +83,5 @@ npm run build
   `frontend/src/data/seed.ts`。
 - 状态流转由 `local-service.ts` 统一落盘，模块级字段校验和动作规则在
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
-- 想回到初始数据：清掉浏览器里 `field-sampler:entries` 这一项，或调用 `resetModule(模块)`。
+- 想回到初始数据：清掉浏览器里 `field-sampler:entries` 这一项，或调用 `resetModule(模块)`；
+  打印核销数据在 `field-sampler:print-recon`，页面上有「重置核销数据」按钮。

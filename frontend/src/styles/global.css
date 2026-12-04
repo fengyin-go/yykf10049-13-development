@@ -253,3 +253,13 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+/* 打印核销 */
+.recon-detail { margin-top: 18px; border-top: 2px solid var(--border); padding-top: 8px; }
+.recon-detail h3 { margin: 8px 0 4px; }
+.recon-detail h4 { margin: 18px 0 8px; }
+.actor-field { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.actor-field input { border: 1px solid #9eafa4; border-radius: 6px; padding: 6px 8px; font: inherit; }
+.pick-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #eef2f0; font-size: 13px; }
+.pick-line input[type='number'] { width: 72px; border: 1px solid #9eafa4; border-radius: 6px; padding: 6px 8px; font: inherit; }
+.done-text { color: var(--muted); font-size: 12px; margin-right: 8px; }
+.ok-text { color: #1a7f37; }
